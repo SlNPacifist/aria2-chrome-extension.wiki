@@ -20,3 +20,36 @@ Parts of extension:
 * `options` folder contains page for managing project [options](https://developer.chrome.com/extensions/optionsV2).
 * `popup` folder contains [browser action](https://developer.chrome.com/extensions/browserAction) page.
 * `manifest.json` [describes](https://developer.chrome.com/extensions/manifest) extension.
+
+## Development cycle
+
+### Cloning project
+
+Clone project into your workspace and checkout submodule `webui-aria2`.
+```
+git clone https://github.com/SlNPacifist/aria2-chrome-extension/
+cd ./aria2-chrome-extension
+git submodule update
+```
+
+### Setting up package manager and task runner
+
+* This project uses [node package manger](https://www.npmjs.com/). If you have node.js installed, you can skip this step. If not, you need to install [node.js](https://nodejs.org/en/).
+* This project uses [grunt](http://gruntjs.com/) for automated tasks. See [getting started](http://gruntjs.com/getting-started) for instructions how to install grunt on your system.
+
+### Adding extension to Google Chrome
+
+* Go to `Google Chrome->settings->extensions`.
+* Turn on `Developer mode` checkbox.
+* Press `Load unpacked extension...` and point to `src` folder of cloned project.
+* `Aria2 integration` integration extension should appear in installed extensions.
+
+### Making changes
+
+* Make changes to the project.
+* In Google Chrome extensions press `Reload` for this extension.
+* Test your changes in browser.
+* In project folder run `grunt sync`. All files needed for extensions should be copied to `dist` folder in project.
+* If you added any new files, make sure they are copied to `dist` folder. If not, change `Gruntfile.js` to copy these files. Refer to the [globbing patterns](http://gruntjs.com/configuring-tasks#globbing-patterns) and [grunt-sync module](https://www.npmjs.com/package/grunt-sync) documentation if you don't know how to do that.
+* Add dist folder as a new unpacked extension in Google Chrome and make sure everything works.
+* HTML, css, js minifying, package compression are to be done.
